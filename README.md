@@ -1,20 +1,28 @@
-# vork-core (`@vorkkit/core`)
+<div align="center">
 
-简体中文 | [English](./README.en.md)
+# vork-core
 
-纯 TypeScript ESM 通用计算与开发工具算法库，支持 **Node.js `>= 22`** 与现代浏览器。根入口仅导出轻量核心 API，重型解析能力通过具名子路径按需导入。
+纯 TypeScript ESM 通用计算与开发工具算法库 · `@vorkkit/core`
 
-- **包名**：`@vorkkit/core`
-- **源码仓库**：<https://github.com/skyiimaple/vork-core>
-- **运行要求**：Node.js `>= 22` / 现代浏览器（浏览器端 Web Crypto 通常需要 HTTPS 或 `localhost`）
+[快速上手](#快速上手) · [子路径速查](#架构与子路径速查) · [源码仓库](https://github.com/skyiimaple/vork-core) · **简体中文** | [English](./README.en.md)
 
-## 核心亮点
+<br />
 
-- **28+ 具名子路径按需导出**：`sideEffects: false`，避免未使用的重型解析库进入业务打包产物。
+<img alt="vork-core 架构图" src="./docs/architecture.svg" width="100%" />
+
+<sub>28+ 具名子路径按需导出 · Node.js 与现代浏览器同构纯函数</sub>
+
+</div>
+
+<br />
+
+## 核心特性
+
+- **28+ 具名子路径按需导出**：声明 `sideEffects: false`，根入口仅导出轻量核心 API，避免重型解析库进入业务打包产物。
 - **统一 `Result` 错误模型**：可能失败的操作统一返回 `Result<T, ToolError>`，携带稳定错误码 `code` 与可读提示 `message`。
-- **前后端同构纯函数**：不包含 DOM、文件系统或存储耦合，浏览器与服务端直接复用。
+- **前后端同构纯函数**：零 DOM、文件系统或存储耦合，浏览器与服务端直接复用。
 
-## 安装与用法
+## 快速上手
 
 ```bash
 pnpm add @vorkkit/core
@@ -43,9 +51,14 @@ const sql = formatSql('select 1')
 if (sql.ok) console.log(sql.value)
 ```
 
+> 运行要求：Node.js `>= 22` 或现代浏览器（浏览器端 Web Crypto 通常需要 HTTPS 或 `localhost`）。注意：`decodeJwt` 仅执行 Base64url JSON 解码，**不校验签名、过期时间、签发者或受众**，鉴权场景请使用专业验签库。
+
 ## 架构与子路径速查
 
-![vork-core 架构图](./docs/architecture.svg)
+<details>
+<summary>查看轻量核心与领域扩展子路径清单</summary>
+
+<br />
 
 ### 轻量核心子路径
 
@@ -72,11 +85,12 @@ if (sql.ok) console.log(sql.value)
 | `/color`、`/cron`、`/qr`、`/docker` | 颜色空间转换、Cron 表达式分析、二维码/WiFi 载荷、`docker run` 转 Compose |
 | `/http`、`/math`、`/convert`、`/reference` | MIME/HTTP 状态码、数学计算/ETA、单位/罗马数字/chmod 转换与速查 |
 
-## 安全提示
+</details>
 
-`decodeJwt` 仅执行 Base64url JSON 解码，**不校验签名、过期时间、签发者或受众**。鉴权场景务必使用专业验签库与可信密钥；`decodeJwt(token, { signatureMode: 'inspection' })` 仅限检查类界面使用。
+<details>
+<summary>本地开发与常用脚本</summary>
 
-## 本地开发与测试
+<br />
 
 | 命令 | 说明 |
 | --- | --- |
@@ -84,9 +98,11 @@ if (sql.ok) console.log(sql.value)
 | `pnpm typecheck` | 执行源码与测试的 TypeScript 类型检查 |
 | `pnpm build` | 编译输出 `dist/`（含 `.d.ts` 类型声明） |
 
+</details>
+
 ## 关联项目
 
-- `vork-tool`（浏览器工具站）与 `vork-cli`（CLI `vcli tools` 子命令）均直接消费 `@vorkkit/core`。
+- `vork-tool` · `vork-cli`
 
 ## License
 

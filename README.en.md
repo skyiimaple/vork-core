@@ -1,20 +1,28 @@
-# vork-core (`@vorkkit/core`)
+<div align="center">
 
-[简体中文](./README.md) | English
+# vork-core
 
-Pure TypeScript ESM utilities and developer tool algorithms for **Node.js `>= 22`** and modern browsers. The root entry exports lightweight canonical APIs only; heavier parsers are exposed via dedicated subpath exports.
+Pure TypeScript ESM utilities & developer tool algorithms · `@vorkkit/core`
 
-- **Package**: `@vorkkit/core`
-- **Repository**: <https://github.com/skyiimaple/vork-core>
-- **Requirements**: Node.js `>= 22` / modern browsers (Web Crypto typically requires HTTPS or `localhost`)
+[Quick Start](#quick-start) · [Subpath Reference](#architecture--subpath-reference) · [Repository](https://github.com/skyiimaple/vork-core) · [简体中文](./README.md) | **English**
+
+<br />
+
+<img alt="vork-core architecture" src="./docs/architecture.svg" width="100%" />
+
+<sub>28+ tree-shakable subpath exports · Isomorphic pure functions for Node.js & modern browsers</sub>
+
+</div>
+
+<br />
 
 ## Highlights
 
-- **28+ Subpath Exports**: Marked `sideEffects: false` so unused parsers stay out of your bundle.
+- **28+ Subpath Exports**: Marked `sideEffects: false` so only lightweight canonical APIs load from the root entry while heavier parsers stay out of your bundle.
 - **Unified `Result` Model**: Fallible operations return `Result<T, ToolError>` with stable `code` and human-readable `message`.
 - **Isomorphic Pure Functions**: Zero DOM, filesystem, or storage coupling; runs identically in Node.js and browsers.
 
-## Install & Usage
+## Quick Start
 
 ```bash
 pnpm add @vorkkit/core
@@ -43,9 +51,14 @@ const sql = formatSql('select 1')
 if (sql.ok) console.log(sql.value)
 ```
 
+> Requirements: Node.js `>= 22` or modern browsers (Web Crypto typically requires HTTPS or `localhost`). Note: `decodeJwt` performs Base64url JSON decoding only and **does not verify signatures, expiration, issuer, or audience**.
+
 ## Architecture & Subpath Reference
 
-![vork-core architecture](./docs/architecture.svg)
+<details>
+<summary>View core & domain subpath exports</summary>
+
+<br />
 
 ### Core Subpaths
 
@@ -72,17 +85,24 @@ if (sql.ok) console.log(sql.value)
 | `/color`, `/cron`, `/qr`, `/docker` | Color conversion, cron analysis, QR/Wi-Fi payload, `docker run` to Compose |
 | `/http`, `/math`, `/convert`, `/reference` | MIME/HTTP status codes, math/ETA, unit/Roman/chmod converters & references |
 
-## Security Note
+</details>
 
-`decodeJwt` performs Base64url JSON decoding only and **does not verify signatures, expiration, issuer, or audience**. Always use a dedicated JWT verification library for authentication.
+<details>
+<summary>Development scripts</summary>
 
-## Development
+<br />
 
 | Command | Description |
 | --- | --- |
 | `pnpm test` | Run Vitest unit tests (`vitest run src`) |
 | `pnpm typecheck` | Run TypeScript typechecking for source and tests |
 | `pnpm build` | Compile `dist/` with `.d.ts` declarations |
+
+</details>
+
+## Used By
+
+- `vork-tool` · `vork-cli`
 
 ## License
 
